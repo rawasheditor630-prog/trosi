@@ -2,6 +2,8 @@
 
 برنامج سطح مكتب لنظام Windows (مبني بـ **Electron + TypeScript + React**) لتحويل الملفات محليًا بالكامل (**Offline**). ملفاتك لا تغادر جهازك أبدًا، ولا يوجد حساب أو تتبع (Telemetry).
 
+**المطوّر:** Mohamed Mohamed Mohamed Mostafa Mohamed Rowash — GitHub: [`rawasheditor630-prog`](https://github.com/rawasheditor630-prog)
+
 ## متطلبات التشغيل والبناء على Windows 10/11
 
 1. **Node.js 22 LTS** و**Git**.
@@ -53,8 +55,8 @@ npm run cli -- --list
 
 ## النشر والتحديثات عبر GitHub
 
-- حدّد حسابك في `build/update-config.json` (`owner`) وفي `electron-builder.yml` (`publish.owner`) — المستودع هو `trosi`.
+- حساب المطوّر على GitHub هو `rawasheditor630-prog` مضبوط في `build/update-config.json` (`owner`) وفي `electron-builder.yml` (`publish.owner`) — المستودع هو [`trosi`](https://github.com/rawasheditor630-prog/trosi).
 - لبناء المثبت محليًا بدون نشر: `npm run build:win` (الناتج في `dist-installer/Trosi-Setup-<version>.exe`)، ويتضمن المثبت مكونات FFmpeg وBiRefNet وLibreOffice من مجلد `resources/components/` (مستثنى من Git لضخامته).
 - للنشر: ادفع تاج إصدار مثل `v1.0.1` إلى GitHub؛ سينفّذ GitHub Actions (`.github/workflows/release.yml`) تنزيل المكونات وبناء المثبت ونشره مع ملفات التحديث في Releases تلقائيًا.
 - التحديثات داخل البرنامج تتحقق من GitHub Releases ولا تُنزَّل أو تُثبَّت إلا بموافقتك، ولا تُثبَّت أثناء تشغيل تحويل.
-- ترخيص كود البرنامج نفسه في ملف `LICENSE` (Source-Available Non-Commercial): يمكن تنزيله وتطويره وتوزيعه مجانًا دون بيع أو استغلال تجاري، مع بقاء تراخيص المكونات المضمّنة كما هي في `THIRD_PARTY_LICENSES.md`.
+- ترخيص كود البرنامج نفسه في ملف `LICENSE` (Source-Available Non-Commercial) بنسختين: [`LICENSE-EN.md`](LICENSE-EN.md) بالإنجليزية و[`LICENSE-AR.md`](LICENSE-AR.md) بالعربية: يمكن تنزيله وتطويره وتوزيعه مجانًا دون بيع أو استغلال تجاري، مع بقاء تراخيص المكونات المضمّنة كما هي في `THIRD_PARTY_LICENSES.md`.
