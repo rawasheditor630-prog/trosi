@@ -1,0 +1,6 @@
+{
+  "name": "Converter",
+  "description": "Offline Windows desktop file converter supporting images, PDF, audio/video, video frames, spreadsheets, documents, archives, fonts, background removal, and 3D models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

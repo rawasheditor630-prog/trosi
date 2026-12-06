@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+  <script>alert('xss')</script>
+  <rect width="320" height="120" fill="#F5F5F7" />
+  <text x="160" y="68" text-anchor="middle" font-size="24" fill="#1D1D1F">مرحبا بالعالم</text>
+</svg>

@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Converter Design Tokens — Single source of truth for all colors, spacing, radii, and motion.
+ * Strict rules: NO drop shadows, NO glow, NO gradients, NO glassmorphism.
+ */
+:root {
+  --color-background: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EFEFF2;
+  --color-border: #D2D2D7;
+  --color-text: #1D1D1F;
+  --color-text-secondary: #6E6E73;
+  --color-accent: #0066CC;
+  --color-accent-fill: #0071E3;
+  --color-accent-fill-hover: #0062C4;
+  --color-accent-subtle: #EBF3FC;
+  --color-on-accent: #FFFFFF;
+
+  --color-status-success: #1D7F3C;
+  --color-status-success-bg: #EDF7F0;
+  --color-status-warning: #9A5B00;
+  --color-status-warning-bg: #FCF4E7;
+  --color-status-error: #C92A2A;
+  --color-status-error-bg: #FCEEEE;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --sidebar-width: 236px;
+  --inspector-width: 300px;
+  --topbar-height: 52px;
+  --bottombar-height: 60px;
+
+  --font-sans-ar: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans-en: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+  --duration-fast: 150ms;
+  --duration-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --color-background: #1C1C1E;
+  --color-surface: #2C2C2E;
+  --color-surface-subtle: #242426;
+  --color-border: #3A3A3C;
+  --color-text: #F5F5F7;
+  --color-text-secondary: #98989D;
+  --color-accent: #409CFF;
+  --color-accent-fill: #0071E3;
+  --color-accent-fill-hover: #147CE5;
+  --color-accent-subtle: #1F2D3D;
+  --color-on-accent: #FFFFFF;
+
+  --color-status-success: #45C46D;
+  --color-status-success-bg: #1D2D22;
+  --color-status-warning: #F5B041;
+  --color-status-warning-bg: #332919;
+  --color-status-error: #FF6B6B;
+  --color-status-error-bg: #362022;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans-ar);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-sans-en);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  /* Hide native number spinners; values are typed or dragged instead. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Scrolling stays available (wheel/touch/keys) without visible scrollbars. */
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Brand logo artwork is white; render it black in the light theme. */
+.app-brand-logo {
+  filter: invert(1);
+}
+
+.dark .app-brand-logo {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

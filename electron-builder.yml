@@ -1,0 +1,68 @@
+appId: com.trosi.app
+productName: Trosi
+copyright: Copyright (c) 2026 Mohamed Mohamed Mostafa Mohamed Rowash
+directories:
+  output: dist-installer
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - build/fonts.conf
+  - build/update-config.json
+  - cli/trosi-cli.cmd
+extraResources:
+  - from: build/fonts.conf
+    to: fonts/fonts.conf
+  - from: build/update-config.json
+    to: update-config.json
+  - from: resources/components
+    to: components
+    filter:
+      - "**/*"
+  - from: cli/trosi-cli.cmd
+    to: cli/trosi-cli.cmd
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/*.dll"
+  - "**/*.wasm"
+  - "node_modules/sharp/**"
+  - "node_modules/@img/**"
+  - "node_modules/onnxruntime-node/**"
+  - "node_modules/@neplex/**"
+  - "node_modules/assimpjs/**"
+  - "node_modules/wawoff2/**"
+  - "node_modules/pdfjs-dist/**"
+  - "node_modules/three/**"
+  - "node_modules/marked/**"
+  - "out/main/worker-runner.js"
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-Setup-${version}.${ext}"
+appx:
+  identityName: Trosi.App
+  publisher: CN=Mohamed Mohamed Mostafa Mohamed Rowash
+  publisherDisplayName: Mohamed Mohamed Mostafa Mohamed Rowash
+  applicationId: Trosi
+  displayName: Trosi
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Trosi
+  include: build/installer.nsh
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: "${productName}-Portable-${version}.${ext}"
+  unpackDirName: "Trosi-Portable"
+publish:
+  provider: github
+  owner: rawasheditor630-prog
+  repo: trosi
+  releaseType: release
