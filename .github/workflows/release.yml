@@ -44,6 +44,20 @@ jobs:
           $loRoot = Split-Path (Split-Path $soffice.FullName) # ...\LibreOffice
           Get-ChildItem $loRoot -Force | ForEach-Object { Copy-Item $_.FullName "resources/components/libreoffice/$($_.Name)" -Recurse -Force }
 
+      - name: Download Tesseract OCR (bundled, Apache-2.0)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path resources/components/tesseract/tessdata | Out-Null
+          curl.exe --ssl-no-revoke -L --fail -o tesseract-setup.exe "https://github.com/UB-Mannheim/tesseract/releases/download/v5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe"
+          $tessProc = Start-Process ".\tesseract-setup.exe" -ArgumentList "/S" -Wait -PassThru -WindowStyle Hidden
+          if ($tessProc.ExitCode -ne 0) { throw "Tesseract setup failed: $($tessProc.ExitCode)" }
+          Copy-Item "C:\Program Files\Tesseract-OCR\tesseract.exe" "resources/components/tesseract/tesseract.exe" -Force
+          Copy-Item "C:\Program Files\Tesseract-OCR\*.dll" "resources/components/tesseract/" -Force
+          Copy-Item "C:\Program Files\Tesseract-OCR\tessdata\eng.traineddata", "C:\Program Files\Tesseract-OCR\tessdata\osd.traineddata", "C:\Program Files\Tesseract-OCR\tessdata\pdf.ttf" "resources/components/tesseract/tessdata/" -Force
+          Copy-Item "C:\Program Files\Tesseract-OCR\tessdata\configs" "resources/components/tesseract/tessdata/configs" -Recurse -Force
+          Copy-Item "C:\Program Files\Tesseract-OCR\tessdata\tessconfigs" "resources/components/tesseract/tessdata/tessconfigs" -Recurse -Force
+          curl.exe --ssl-no-revoke -L --fail -o "resources/components/tesseract/tessdata/ara.traineddata" "https://github.com/tesseract-ocr/tessdata_fast/raw/main/ara.traineddata"
+
       - name: Install dependencies
         shell: pwsh
         run: |
