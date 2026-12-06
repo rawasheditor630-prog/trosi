@@ -1,6 +1,6 @@
 appId: com.trosi.app
 productName: Trosi
-copyright: Copyright (c) 2026 Mohamed Mohamed Mostafa Mohamed Rowash
+copyright: Copyright (c) 2026 Mohamed Mostafa Mohamed Rowash
 directories:
   output: dist-installer
   buildResources: build
@@ -45,8 +45,8 @@ win:
   artifactName: "${productName}-Setup-${version}.${ext}"
 appx:
   identityName: Trosi.App
-  publisher: CN=Mohamed Mohamed Mostafa Mohamed Rowash
-  publisherDisplayName: Mohamed Mohamed Mostafa Mohamed Rowash
+  publisher: CN=Mohamed Mostafa Mohamed Rowash
+  publisherDisplayName: Mohamed Mostafa Mohamed Rowash
   applicationId: Trosi
   displayName: Trosi
 nsis:

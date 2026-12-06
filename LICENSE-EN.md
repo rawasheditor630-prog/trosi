@@ -1,8 +1,8 @@
 # Trosi Source-Available Non-Commercial License (English)
 
-**Developer:** Mohamed Mohamed Mohamed Mostafa Mohamed Rowash
+**Developer:** Mohamed Mostafa Mohamed Rowash
 
-Copyright (c) 2026 Mohamed Mohamed Mohamed Mostafa Mohamed Rowash
+Copyright (c) 2026 Mohamed Mostafa Mohamed Rowash
 
 This software is made available as source-available software. It is NOT
 distributed under an OSI-approved open-source license, because the grant
@@ -14,7 +14,7 @@ to download, use, copy, modify and distribute the Software and derived
 works, provided that:
 
 1. Attribution. Copyright notices, this license text and the author's name
-   (Mohamed Mohamed Mostafa Mohamed Rowash) must be preserved in all
+   (Mohamed Mostafa Mohamed Rowash) must be preserved in all
    copies or substantial portions of the Software.
 
 2. Non-commercial use only. The Software may not be sold, rented, licensed

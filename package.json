@@ -4,7 +4,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Trosi — offline Windows desktop file converter",
-  "author": "Mohamed Mohamed Mostafa Mohamed Rowash",
+  "author": "Mohamed Mostafa Mohamed Rowash",
   "license": "SEE LICENSE IN LICENSE",
   "main": "./out/main/index.js",
   "type": "module",

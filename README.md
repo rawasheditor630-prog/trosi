@@ -2,7 +2,7 @@
 
 برنامج سطح مكتب لنظام Windows (مبني بـ **Electron + TypeScript + React**) لتحويل الملفات محليًا بالكامل (**Offline**). ملفاتك لا تغادر جهازك أبدًا، ولا يوجد حساب أو تتبع (Telemetry).
 
-**المطوّر:**  Mohamed Mohamed Mostafa Mohamed Rowash — GitHub: [`rawasheditor630-prog`](https://github.com/rawasheditor630-prog)
+**المطوّر:** Mohamed Mostafa Mohamed Rowash — GitHub: [`rawasheditor630-prog`](https://github.com/rawasheditor630-prog)
 
 ## متطلبات التشغيل والبناء على Windows 10/11
 
